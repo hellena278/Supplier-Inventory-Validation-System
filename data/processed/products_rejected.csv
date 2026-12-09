@@ -1,0 +1,5 @@
+source_row,sku,supplier_id,product_name,unit,unit_price,currency,stock_qty,rejection_reasons
+3,SKU-1002,SUP-0002,IC Leadframe Tray 300mm,boxes,88.00,MYR,120,[UNAPPROVED_SUPPLIER] 'SUP-0002' is not in Phase 1 suppliers_valid.csv.
+8,SKU-1001,SUP-0016,Counterfeit Valve Kit,pcs,10.00,MYR,50,[UNAPPROVED_SUPPLIER] 'SUP-0016' is not in Phase 1 suppliers_valid.csv.
+9,SKU-1002,SUP-0001,Sensor Bracket,buckets,15.00,MYR,30,[INVALID_UNIT] Unknown measurement unit 'buckets'.
+10,SKU-1003,SUP-0002,Copper Wire Spool,kg,-12.00,MYR,-5,"[UNAPPROVED_SUPPLIER] 'SUP-0002' is not in Phase 1 suppliers_valid.csv. | [INVALID_PRICE] Price must be > 0, got -12.0. | [NEGATIVE_STOCK] Stock qty cannot be negative (-5)."

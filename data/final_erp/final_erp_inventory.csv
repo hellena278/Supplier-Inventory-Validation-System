@@ -1,0 +1,4 @@
+sku,supplier_id,product_name,standard_unit,standard_price,standard_currency,stock_qty,approval_source
+SKU-1001,SUP-0001,CNC Machined Steel Shaft,EA,12.50,MYR,250,AUTO_VALIDATED
+SKU-1003,SUP-0003,M8 Stainless Hex Bolt,EA,4.20,MYR,1500,AUTO_VALIDATED
+SKU-1004,SUP-0005,Cold-Chain Insulated Liner,EA,45.00,USD,80,AUTO_VALIDATED

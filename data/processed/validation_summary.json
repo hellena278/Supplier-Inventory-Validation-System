@@ -1,0 +1,11 @@
+{
+  "raw_file": "suppliers_raw.csv",
+  "raw_sha256": "0942f0202425295f923f8bf2ceb7c2ece104fccbfe66d8406b394e5be3075a70",
+  "parsed_records": 18,
+  "structural_row_errors": 0,
+  "valid_count": 7,
+  "needs_review_count": 4,
+  "rejected_count": 7,
+  "total_issues": 13,
+  "duplicate_name_pairs": 2
+}

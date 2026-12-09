@@ -1,0 +1,8 @@
+supplier_id,supplier_name,contact_email,phone,country,category,payment_terms_days,status,onboarded_date,approval_source
+SUP-0001,Klang Valley Precision Sdn Bhd,procurement@kvprecision.com.my,+603-5510-2211,Malaysia,Machining,30,Active,2025-01-10,AUTO_VALIDATED
+SUP-0003,Johor Industrial Fasteners Sdn Bhd,orders@jifasteners.my,+607-355-1900,Malaysia,Hardware,30,Active,2025-01-15,AUTO_VALIDATED
+SUP-0004,Selangor Polymer & Resins Sdn Bhd,info@selangorpolymer.com.my,+603-7804-4410,Malaysia,Chemicals,60,Active,2025-01-18,AUTO_VALIDATED
+SUP-0005,Straits Logistics & Cold Chain Pte Ltd,ops@straitslogistics.sg,+65-6789-3320,Singapore,Logistics,30,Active,2025-01-20,AUTO_VALIDATED
+SUP-0006,East Coast Marine Engineering Sdn Bhd,admin@ecmarine.com.my,+609-858-7712,Malaysia,Fabrication,45,Pending,2025-02-01,AUTO_VALIDATED
+SUP-0007,Chonburi Auto Stampings Co Ltd,export@chonburistamp.co.th,+66-38-214-900,Thailand,Automotive,60,Active,2025-02-04,AUTO_VALIDATED
+SUP-0008,Batam Circuit Assemblies PT,sales@batamcircuit.co.id,+62-778-451-200,Indonesia,Electronics,30,Active,2025-02-07,AUTO_VALIDATED

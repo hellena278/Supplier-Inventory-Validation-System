@@ -1,0 +1,5 @@
+source_row,supplier_id,supplier_name,contact_email,phone,country,category,payment_terms_days,status,onboarded_date,review_reasons
+10,SUP-0009,Pacific Steel Works Sdn Bhd,quotes@pacificsteel.com.my,+603-3341-9900,Malaysia,Raw Metals,30,Active,2025-02-10,[POTENTIAL_DUPLICATE_NAME] Name resembles 'PACIFIC STEEL WORKS SDN. BHD.' (1.00).
+11,SUP-0010,PACIFIC STEEL WORKS SDN. BHD.,billing@pacificsteel.com.my,+603-3341-9905,Malaysia,Raw Metals,45,Active,2025-02-11,[POTENTIAL_DUPLICATE_NAME] Name resembles 'Pacific Steel Works Sdn Bhd' (1.00).
+12,SUP-0011,Borneo Timber & Packaging Sdn Bhd,sales@borneotimber.my,+6082-441-120,Malaysia,Packaging,30,Active,2025-02-14,[POTENTIAL_DUPLICATE_NAME] Name resembles 'Borneo Timber and Packaging Sdn Bhd' (0.92).
+13,SUP-0012,Borneo Timber and Packaging Sdn Bhd,info@borneotimber.my,+6082-441-125,Malaysia,Packaging,30,Pending,2025-02-15,[POTENTIAL_DUPLICATE_NAME] Name resembles 'Borneo Timber & Packaging Sdn Bhd' (0.92).

@@ -1,0 +1,14 @@
+source_row,supplier_id,severity,rule,detail
+3,SUP-0002,ERROR,DUPLICATE_ID_CONFLICT,Conflicting details found for ID SUP-0002.
+10,SUP-0009,WARNING,POTENTIAL_DUPLICATE_NAME,Name resembles 'PACIFIC STEEL WORKS SDN. BHD.' (1.00).
+11,SUP-0010,WARNING,POTENTIAL_DUPLICATE_NAME,Name resembles 'Pacific Steel Works Sdn Bhd' (1.00).
+12,SUP-0011,WARNING,POTENTIAL_DUPLICATE_NAME,Name resembles 'Borneo Timber and Packaging Sdn Bhd' (0.92).
+13,SUP-0012,WARNING,POTENTIAL_DUPLICATE_NAME,Name resembles 'Borneo Timber & Packaging Sdn Bhd' (0.92).
+14,SUP-0013,ERROR,MISSING_FIELD,Required field 'contact_email' is blank or placeholder.
+15,SUP-0014,ERROR,MISSING_FIELD,Required field 'country' is blank or placeholder.
+16,SUP0015,ERROR,INVALID_ID,ID must be 'SUP-' followed by 4 standard ASCII digits (0-9).
+17,SUP-0016,ERROR,INVALID_EMAIL,Invalid email format: 'not-an-email'.
+17,SUP-0016,ERROR,INVALID_STATUS,"Status 'Dead' must be one of ['Active', 'Inactive', 'Pending']."
+17,SUP-0016,ERROR,INVALID_TERMS,Payment terms 'banana' is not a valid number.
+18,SUP-0001,ERROR,DUPLICATE_ID_EXACT,Exact duplicate of an earlier row.
+19,SUP-0002,ERROR,DUPLICATE_ID_CONFLICT,Conflicting details found for ID SUP-0002.

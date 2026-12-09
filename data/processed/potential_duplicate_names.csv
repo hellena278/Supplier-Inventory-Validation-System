@@ -1,0 +1,3 @@
+confidence,similarity_score,row_1,id_1,name_1,country_1,row_2,id_2,name_2,country_2,review_decision,reviewer_notes
+HIGH,1.00,10,SUP-0009,Pacific Steel Works Sdn Bhd,Malaysia,11,SUP-0010,PACIFIC STEEL WORKS SDN. BHD.,Malaysia,,
+MEDIUM,0.92,12,SUP-0011,Borneo Timber & Packaging Sdn Bhd,Malaysia,13,SUP-0012,Borneo Timber and Packaging Sdn Bhd,Malaysia,,

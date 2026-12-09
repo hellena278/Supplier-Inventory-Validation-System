@@ -1,0 +1,3 @@
+source_row,sku,supplier_id,product_name,standard_unit,standard_price,standard_currency,stock_qty,review_reasons
+6,SKU-1005,SUP-0004,Industrial Epoxy Resin 5L,LTR,24.50,MYR,60,[PRICE_VARIANCE] Submitted 24.50 vs ERP 18.00 (36.1% diff > 15%).
+7,SKU-9999,SUP-0006,Custom Marine Brass Valve,EA,140.00,MYR,15,[NEW_SKU] SKU 'SKU-9999' not found in ERP master catalog; buyer approval required.

@@ -1,0 +1,9 @@
+source_row,supplier_id,severity,rule,detail
+3,SUP-0002,ERROR,PRODUCT_ERROR,[UNAPPROVED_SUPPLIER] 'SUP-0002' is not in Phase 1 suppliers_valid.csv.
+6,SUP-0004,WARNING,PRODUCT_REVIEW,[PRICE_VARIANCE] Submitted 24.50 vs ERP 18.00 (36.1% diff > 15%).
+7,SUP-0006,WARNING,PRODUCT_REVIEW,[NEW_SKU] SKU 'SKU-9999' not found in ERP master catalog; buyer approval required.
+8,SUP-0016,ERROR,PRODUCT_ERROR,[UNAPPROVED_SUPPLIER] 'SUP-0016' is not in Phase 1 suppliers_valid.csv.
+9,SUP-0001,ERROR,PRODUCT_ERROR,[INVALID_UNIT] Unknown measurement unit 'buckets'.
+10,SUP-0002,ERROR,PRODUCT_ERROR,[UNAPPROVED_SUPPLIER] 'SUP-0002' is not in Phase 1 suppliers_valid.csv.
+10,SUP-0002,ERROR,PRODUCT_ERROR,"[INVALID_PRICE] Price must be > 0, got -12.0."
+10,SUP-0002,ERROR,PRODUCT_ERROR,[NEGATIVE_STOCK] Stock qty cannot be negative (-5).

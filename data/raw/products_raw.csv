@@ -1,0 +1,10 @@
+sku,supplier_id,product_name,unit,unit_price,currency,stock_qty
+SKU-1001,SUP-0001,CNC Machined Steel Shaft,pcs,RM 12.50,,250
+SKU-1002,SUP-0002,IC Leadframe Tray 300mm,boxes,88.00,MYR,120
+SKU-1003,SUP-0003,M8 Stainless Hex Bolt,pieces,4.20,myr,1500
+SKU-1004,SUP-0005,Cold-Chain Insulated Liner,ea,$45.00,,80
+SKU-1005,SUP-0004,Industrial Epoxy Resin 5L,ltr,24.50,MYR,60
+SKU-9999,SUP-0006,Custom Marine Brass Valve,ea,140.00,MYR,15
+SKU-1001,SUP-0016,Counterfeit Valve Kit,pcs,10.00,MYR,50
+SKU-1002,SUP-0001,Sensor Bracket,buckets,15.00,MYR,30
+SKU-1003,SUP-0002,Copper Wire Spool,kg,-12.00,MYR,-5
