@@ -1,9 +1,12 @@
 # Supplier & Inventory Data Onboarding Automation System
 
-> ** What happens when a supplier types "banana" for payment terms—or quietly raises prices by +36%—inside a messy Excel upload?
->
-> Most teams either clean files blindly (letting costly errors slip into SAP/Oracle) or spend hours checking rows manually. This 3-Phase Python Validation Gatekeeper stops both: it auto-fixes harmless formatting ("pcs" → EA, "RM 12.50" → 12.50 MYR), blocks broken rows with a tamper-proof audit lock, and flags risky price jumps or duplicate vendors for human approval before ERP import.
+# Supplier & Inventory Data Onboarding Automation System
 
+[![Automated QA Tests](https://github.com)](https://github.com)
+
+> **What happens when a supplier types `"banana"` for payment terms—or quietly raises prices by `+36%`—inside a messy Excel upload?**
+>
+> Most teams either clean files blindly (letting costly errors slip into SAP/Oracle) or spend hours checking rows manually. This **3-Phase Python Validation Gatekeeper** stops both: it auto-fixes harmless formatting (`"pcs"` → `EA`, `"RM 12.50"` → `12.50 MYR`), blocks broken rows with a tamper-proof audit lock, and flags risky price jumps or duplicate vendors for human approval before ERP import.
 
 ---
 ## Sample Pipeline Output (Live Audit Snapshot)
