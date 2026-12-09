@@ -1,7 +1,5 @@
 # Supplier & Inventory Data Onboarding Automation System
 
-# Supplier & Inventory Data Onboarding Automation System
-
 [![Automated QA Tests](https://github.com)](https://github.com)
 
 > **What happens when a supplier types `"banana"` for payment terms—or quietly raises prices by `+36%`—inside a messy Excel upload?**
