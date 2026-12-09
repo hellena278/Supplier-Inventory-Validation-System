@@ -1,10 +1,30 @@
 # Supplier & Inventory Data Onboarding Automation System
 
-> **How does a single `"banana"` in a payment-terms column—or a silent `+36%` vendor price hike—slip past basic spreadsheet checks and corrupt an entire ERP database?**
+> ** What happens when a supplier types "banana" for payment terms—or quietly raises prices by +36%—inside a messy Excel upload?
 >
-> Most onboarding workflows fail at one of two extremes: either they blindly auto-correct risky business discrepancies, or they bury procurement teams in hundreds of manual Excel rows. This **3-Phase Master Data Quality & Governance Engine** solves both—locking raw vendor files with cryptographic SHA-256 fingerprints, safely standardising harmless formatting (`"pcs"` → `EA`, `"RM 12.50"` → `12.50 MYR`), and routing high-risk exceptions into human-in-the-loop review queues before SAP/Oracle import.
+> Most teams either clean files blindly (letting costly errors slip into SAP/Oracle) or spend hours checking rows manually. This 3-Phase Python Validation Gatekeeper stops both: it auto-fixes harmless formatting ("pcs" → EA, "RM 12.50" → 12.50 MYR), blocks broken rows with a tamper-proof audit lock, and flags risky price jumps or duplicate vendors for human approval before ERP import.
+
 
 ---
+## Sample Pipeline Output (Live Audit Snapshot)
+
+Below is an actual reconciliation snapshot generated from a sample run (`data/final_erp/audit_report.md`):
+
+### 1. Phase 1 & Phase 2 Reconciliation Summary
+
+| Pipeline Stage | Total Parsed | Auto-Approved (`ERP Ready`) | Held for Human Review | Rejected (`Hard Errors`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Phase 1: Supplier Onboarding** | 18 | 7 | 4 *(2 similar name pairs)* | 7 |
+| **Phase 2: Product & Pricing** | 9 | 4 | 2 *(+36.1% price hike & new SKU)* | 3 |
+
+### 2. Real Exceptions Caught Automatically
+* **Blocked Unapproved Vendor (`[UNAPPROVED_SUPPLIER]`):** Rejected `SKU-1001` submitted by `SUP-0016` because `SUP-0016` failed Phase 1 onboarding (`payment_terms_days = "banana"`).
+* **Safe Auto-Standardisation (`products_erp_ready.csv`):** Converted `"pieces"` + `"RM 12.50"` → **`EA`** + **`12.50 MYR`**, and `"pcs"` + `"$45.00"` → **`EA`** + **`45.00 USD`**.
+* **Price Spike & New SKU Triage (`products_needs_review.csv`):** Flagged `SKU-1005` (`24.50 MYR` vs. ERP master `18.00 MYR`, **`+36.1%` variance > 15%**) and unfamiliar `SKU-9999` for procurement buyer sign-off.
+* **Duplicate Company Name Governance (`potential_duplicate_names.csv`):** Quarantined `Pacific Steel Works Sdn Bhd` (`SUP-0009`) vs. `PACIFIC STEEL WORKS SDN. BHD.` (`SUP-0010`) (`1.00` similarity) for human approval instead of silently merging records.
+
+*(Full generated audit logs and ERP-ready CSVs are available in [`data/final_erp/audit_report.md`](data/final_erp/audit_report.md).)*
+
 
 ## End-to-End Algorithmic Workflow
 
@@ -67,16 +87,6 @@ Instead of mutating raw source files or relying on brittle manual inspection, th
 
 ---
 
-## Architecture & 3-Phase Pipeline Overview
-
-| Phase | Script / Module | Core Responsibility | Key Outputs |
-| :--- | :--- | :--- | :--- |
-| **Phase 1: Supplier Gatekeeper** | `scripts/01_generate_synthetic_data.py`<br>`scripts/02_run_validation.py`<br>`supplier_checks/` | Validates UTF-8 structure & column counts, enforces ASCII `SUP-[0-9]{4}` IDs, checks business-sense rules (email, payment terms `1–180` days, allowed statuses), deduplicates exact copies, and flags `>= 90%` similar company names. | `suppliers_valid.csv`<br>`suppliers_needs_review.csv`<br>`suppliers_rejected.csv`<br>`potential_duplicate_names.csv`<br>`validation_summary.json` |
-| **Phase 2: Product & Price Gatekeeper** | `scripts/03_generate_product_data.py`<br>`scripts/04_run_product_validation.py`<br>`product_checks/` | Enforces foreign-key approval against Phase 1 `suppliers_valid.csv`, auto-standardises units & currencies, blocks negative stock/prices, and flags `>15%` price variances or new SKUs against `erp_catalog.csv`. | `products_erp_ready.csv`<br>`products_needs_review.csv`<br>`products_rejected.csv`<br>`product_validation_summary.json` |
-| **Phase 3: ERP Consolidation & Audit** | `scripts/05_consolidate_erp_master.py` | Promotes human-approved review decisions (`APPROVE` / `APPROVE_FIRST` / `KEEP_BOTH`), holds unapproved exceptions safely back, and compiles final SAP/Oracle-ready master tables plus a timestamped governance report. | `data/final_erp/final_erp_suppliers.csv`<br>`data/final_erp/final_erp_inventory.csv`<br>`data/final_erp/audit_report.md` |
-| **Automated QA Suite** | `tests/` (`21` unit & integration tests) | Verifies comma-shift protection, non-ASCII digit rejection, encoding checks, currency inference, human-review promotion, and `-O` flag reconciliation in `<0.1s`. | `Ran 21 tests ... OK` |
-
----
 
 ## Quick Start
 
@@ -118,25 +128,3 @@ Only **two files** inside `data/processed/` ever require human governance:
 ### 3. Re-Run Consolidation
 Run `python3 scripts/05_consolidate_erp_master.py` again—approved rows are automatically promoted into `data/final_erp/final_erp_suppliers.csv` and `final_erp_inventory.csv` tagged as `HUMAN_REVIEW_APPROVED`.
 
-
-## Project Structure
-
-```text
-├── config.py                         # Centralised rule book (thresholds, unit maps, allowed statuses)
-├── supplier_checks/                  # Phase 1 modular validation package
-│   ├── loader.py                     # Strict UTF-8 reader & comma-shift structural firewall
-│   ├── missing_fields.py             # Required vs. optional completeness & placeholder checks
-│   ├── id_format.py                  # Strict ASCII SUP-XXXX primary-key validation
-│   ├── field_values.py               # Email syntax, payment-term bounds & status checks
-│   ├── duplicates.py                 # Exact/conflict ID deduplication & fuzzy name matching
-│   ├── issues.py                     # Standardised ValidationIssue audit dataclass
-│   └── pipeline.py                   # 3-pile triage orchestrator & SHA-256 summary writer
-├── product_checks/                   # Phase 2 product & pricing gatekeeper
-│   └── validator.py                  # Vendor foreign-key check, unit/currency cleaner & ERP price check
-├── scripts/                          # Runnable CLI entry points (01 through 05)
-├── tests/                            # 21 automated unit & integration tests across all 3 phases
-└── data/
-    ├── raw/                          # Read-only source files + .sha256 fingerprints
-    ├── processed/                    # Triaged VALID, NEEDS_REVIEW, REJECTED & issue logs
-    └── final_erp/                    # Final ERP upload CSVs + Executive Markdown Audit Report
-```
