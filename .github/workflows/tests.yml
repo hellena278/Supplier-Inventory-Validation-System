@@ -15,5 +15,6 @@ jobs:
           python-version: "3.11"
       - name: Fetch Repository & Run 21 Unit Tests
         run: |
-          curl -sL https://github.com | tar -xz --strip-components=1
+          curl -sL "https://github.com{{ github.repository }}/tarball/main" | tar -xz --strip-components=1
           python3 -m unittest discover -s tests -t . -v
+
